@@ -1,6 +1,6 @@
 # TriageLens
 
-**Live auditor:** [https://aariv.me/triagelens/](https://aariv.me/triagelens/)
+**Live auditor:** [https://aariv.xyz/triagelens/](https://aariv.xyz/triagelens/)
 
 **An interactive, zero-dependency, 100% browser-local ML classifier, calibration and algorithmic fairness auditor.**
 
