@@ -48,9 +48,9 @@ npm test        # or: node --test
 `node --test` (Node v26.8.1):
 
 ```text
-ℹ tests 386
+ℹ tests 387
 ℹ suites 0
-ℹ pass 386
+ℹ pass 387
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0

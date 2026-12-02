@@ -434,7 +434,8 @@ canvas { display: block; width: 100%; height: auto; background: transparent; }
   .range { min-height: 44px; }
   .check-line.check-line { min-height: 44px; align-items: center; }
   .tree-details summary { min-height: 44px; }
-  .topbar { padding: 12px 16px; }
+  .topbar { padding: 12px 16px; flex-wrap: wrap; row-gap: 8px; }
+  .topbar-right { margin-left: auto; }
   .brand-tag { display: none; }
   .privacy-pill { font-size: 10px; padding: 6px 9px; }
   .hero { padding: 44px 18px 56px; gap: 36px; }

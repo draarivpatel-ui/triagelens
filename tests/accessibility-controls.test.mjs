@@ -27,3 +27,11 @@ test('mobile interactive controls reserve a 44px touch height', () => {
   assert.match(mobile, /\.check-line\.check-line \{ min-height: 44px; align-items: center; \}/);
   assert.match(mobile, /\.tree-details summary \{ min-height: 44px; \}/);
 });
+
+test('mobile topbar wraps privacy and theme controls inside the viewport', () => {
+  const start = CSS.indexOf('@media (max-width: 720px)');
+  assert.notEqual(start, -1);
+  const mobile = CSS.slice(start, CSS.indexOf('@media', start + 1) === -1 ? CSS.length : CSS.indexOf('@media', start + 1));
+  assert.match(mobile, /\.topbar \{ padding: 12px 16px; flex-wrap: wrap; row-gap: 8px; \}/);
+  assert.match(mobile, /\.topbar-right \{ margin-left: auto; \}/);
+});
