@@ -245,3 +245,33 @@ test('README does not leak AI-tool mentions and documents the exact test command
   assert.match(readme, /wave2-regression\.test\.mjs/);
   assert.match(readme, /wave3-regression\.test\.mjs/);
 });
+
+test('README clinic mitigation claims match the deterministic audit output', () => {
+  const readme = read('README.md');
+  const audit = runAudit({ scenarioId: 'clinic', seed: 20270101, bias: 0.60, threshold: 0.35, n: 1400 });
+  const baseline = audit.strategies.find((s) => s.id === 'baseline');
+  const equalOpportunity = audit.strategies.find((s) => s.id === 'equal-opportunity');
+  assert.ok(baseline && equalOpportunity);
+  const four = (v) => v.toFixed(4);
+  const pp = (v) => (v * 100).toFixed(1);
+  const selectionWidening = pp(equalOpportunity.metrics.groups.demographicParityGap - baseline.metrics.groups.demographicParityGap);
+  const fprWidening = pp(equalOpportunity.metrics.groups.fprDisparity - baseline.metrics.groups.fprDisparity);
+  assert.equal(audit.counterexamples.length, 4);
+  assert.equal(selectionWidening, '1.9');
+  assert.equal(fprWidening, '1.8');
+  const gapLine = `clinic       ${four(baseline.metrics.groups.equalOpportunityGap)} -> ${four(equalOpportunity.metrics.groups.equalOpportunityGap)}   (FNR ${four(baseline.metrics.groups.fnrDisparity)} -> ${four(equalOpportunity.metrics.groups.fnrDisparity)}),   ${audit.counterexamples.length} counterexamples`;
+  assert.ok(readme.includes(gapLine), gapLine);
+  assert.match(readme, /counterexamples recovered by any mitigation/);
+  assert.ok(readme.includes(`selection-rate gap widens by ${selectionWidening} pp; FPR gap widens by ${fprWidening} pp`));
+  assert.ok(readme.includes(`widens the selection-rate gap by ${selectionWidening} pp and the FPR gap by ${fprWidening} pp`));
+});
+
+test('README calibration caveat matches deterministic held-out metric movement', () => {
+  const readme = read('README.md');
+  const audit = runAudit({ scenarioId: 'clinic', seed: 20270101, bias: 0.60, threshold: 0.35, n: 1400 });
+  assert.ok(audit.calibration.testCalibratedEce > audit.calibration.testRawEce);
+  assert.ok(audit.calibration.testCalibratedBrier > audit.calibration.testRawBrier);
+  assert.match(readme, /not a guarantee of held-out improvement/i);
+  assert.ok(readme.includes(`held-out ECE moves from ${audit.calibration.testRawEce.toFixed(4)} raw to ${audit.calibration.testCalibratedEce.toFixed(4)} calibrated`));
+  assert.ok(readme.includes(`held-out Brier moves from ${audit.calibration.testRawBrier.toFixed(4)} to ${audit.calibration.testCalibratedBrier.toFixed(4)}`));
+});

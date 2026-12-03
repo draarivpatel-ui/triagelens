@@ -6,7 +6,7 @@
  * Run: node --test tests/wave8-svg-ui.test.mjs */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -390,11 +390,21 @@ test('package.json still runs the node test runner', () => {
   assert.match(pkg.scripts.test, /node --test/);
 });
 
-test('README test inventory lists every wave file', () => {
+test('README test inventory lists every test file with its live count', () => {
   const readme = read('README.md');
-  for (const f of ['ml-engine.test.mjs', 'wave2-regression.test.mjs', 'wave3-regression.test.mjs', 'wave4-regression.test.mjs', 'wave5-regression.test.mjs', 'wave6-workbench.test.mjs', 'wave7-cert.test.mjs', 'wave8-svg-ui.test.mjs', 'wave9-revamp.test.mjs']) {
-    assert.ok(readme.includes(f), f + ' undocumented in README');
+  const files = readdirSync(join(repo, 'tests')).filter((f) => f.endsWith('.test.mjs')).sort();
+  assert.ok(files.length >= 10, 'test inventory unexpectedly small');
+  let total = 0;
+  for (const f of files) {
+    assert.ok(readme.includes(`tests/${f}`), f + ' undocumented in README');
+    const count = (read(`tests/${f}`).match(/^test\(/gm) || []).length;
+    assert.ok(count > 0, f + ' has no top-level tests');
+    total += count;
+    const line = new RegExp(`tests/${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+${count} tests?\\s`);
+    assert.match(readme, line, `${f} count is stale or missing`);
   }
+  assert.ok(readme.includes(`ℹ tests ${total}`), 'README total test count is stale');
+  assert.ok(readme.includes(`ℹ pass ${total}`), 'README passing test count is stale');
 });
 
 /* ------------------------------------------------------------------ */

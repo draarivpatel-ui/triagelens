@@ -48,9 +48,9 @@ npm test        # or: node --test
 `node --test` (Node v26.8.1):
 
 ```text
-ℹ tests 387
+ℹ tests 389
 ℹ suites 0
-ℹ pass 387
+ℹ pass 389
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -70,18 +70,20 @@ calibration (train split): clinic ECE 0.0357 -> 0.0302, Brier 0.1555 -> 0.1554
                            scholarship ECE 0.0395 -> 0.0300, Brier 0.1480 -> 0.1480
                            shelter: identity kept (fit did not improve combined objective)
 
-equal opportunity gap (held out):
-clinic       0.2465 -> 0.2238   (FNR 0.2465 -> 0.2238),   3 counterexamples
+equal opportunity gap (held out; counterexamples recovered by any mitigation):
+clinic       0.2465 -> 0.2238   (FNR 0.2465 -> 0.2238),   4 counterexamples
 scholarship  0.3765 -> 0.0607   (FNR 0.3765 -> 0.0607),   6 counterexamples
 shelter      0.2867 -> 0.0514   (FNR 0.2867 -> 0.0514),  12 counterexamples
 
 overall recall, global threshold -> equal opportunity:
-clinic       0.5789 -> 0.5965   (selection-rate gap widens by 3.6 pp)
+clinic       0.5789 -> 0.5965   (selection-rate gap widens by 1.9 pp; FPR gap widens by 1.8 pp)
 scholarship  0.6273 -> 0.6818
 shelter      0.8811 -> 0.9243
 ```
 
 All engine timings above are indicative measurements from one representative run, not guarantees. A full retrain and re-evaluation with all charts typically completes in tens of milliseconds. The interface debounces slider input by 90 ms so dragging stays smooth.
+
+Calibration is fitted on training rows, so improvement there is not a guarantee of held-out improvement. At the clinic default, held-out ECE moves from 0.0321 raw to 0.0395 calibrated, and held-out Brier moves from 0.1623 to 0.1628 even though the training objective improves slightly.
 
 ## Fairness method
 
@@ -89,7 +91,7 @@ The equal-opportunity mitigation implements post-processing after Hardt, Price a
 
 A Pareto-safety guard keeps the optimizer honest on pathological inputs: when a subgroup's own score distribution separates positives from negatives at or below the chance line (group-level AUC <= 0.5, an inverted or non-informative distribution), no threshold move can be informative, so the group keeps the global threshold and the trade-off banner says so rather than buying parity with a false-positive explosion. A second check refuses any mitigated operating point that would land on or below the chance line. On the verified default datasets neither check ever fires.
 
-Selection-rate mitigation picks per-group thresholds nearest a selection target computed strictly from calibrated **train** rows. Proxy removal retrains without the named proxy feature and fits its own train-only calibration. No threshold, target, or calibration parameter reads a held-out row. The live trade-off banner reports any mitigation that changes overall recall or widens a secondary gap (for example, clinic equal opportunity lifts recall but widens the selection-rate gap by 3.6 pp).
+Selection-rate mitigation picks per-group thresholds nearest a selection target computed strictly from calibrated **train** rows. Proxy removal retrains without the named proxy feature and fits its own train-only calibration. No threshold, target, or calibration parameter reads a held-out row. The live trade-off banner reports any mitigation that changes overall recall or widens a secondary gap (for example, clinic equal opportunity lifts recall but widens the selection-rate gap by 1.9 pp and the FPR gap by 1.8 pp).
 
 ## Ethics and limits
 
@@ -111,16 +113,17 @@ src/audit-cert.js          pure-JS SHA-256, certificate, URL bookmark, self-test
 src/svg-charts.js          interactive SVG reliability and frontier charts
 src/charts.js              Canvas ROC, reliability, disparity, loss charts
 src/app.js                 UI controller, exports, accessibility wiring
-tests/ml-engine.test.mjs   118 deterministic Node tests
-tests/wave2-regression.test.mjs  17 tests for statistical identities, CSV validation, demo wiring and UI rules
+tests/ml-engine.test.mjs   118 tests for deterministic engine and fairness coverage
+tests/wave2-regression.test.mjs  19 tests for statistical identities, CSV validation, demo wiring and UI rules
 tests/wave3-regression.test.mjs  21 tests for adversarial inputs, optimizer guards, Wilson intervals and honest reporting
 tests/wave4-regression.test.mjs  25 tests for formula-safe CSV export, fail-closed import, CSP integrity, XSS sinks and WCAG structure
 tests/wave5-regression.test.mjs  15 tests for order-invariant subgroup ids, header collisions, calibration softening, tree missing-value routing and ARIA consolidation
 tests/wave6-workbench.test.mjs   62 tests for MCE, slices, policy fits, frontier and workbench invariants
 tests/wave7-cert.test.mjs        52 tests for SHA-256 vectors, canonical JSON, certificate exports and bookmarking
 tests/wave8-svg-ui.test.mjs      55 tests for SVG chart rendering on a DOM stub plus HTML and CSS structure
-tests/accessibility-controls.test.mjs  2 tests for control border contrast and mobile touch sizing
-tests/wave9-revamp.test.mjs       fairness arithmetic, hostile-input hardening, malformed CSV and keyboard names
+tests/accessibility-controls.test.mjs  3 tests for control border contrast and mobile touch sizing
+tests/print-accessibility.test.mjs  4 tests for the print summary, page isolation, live metrics and reduced-motion contracts
+tests/wave9-revamp.test.mjs       15 tests for fairness arithmetic, hostile-input hardening, malformed CSV and keyboard names
 video/narration.txt        2-5 minute demo narration
 video/steps.json           verified demo click/tap choreography
 ```
