@@ -1,4 +1,4 @@
-Hi, I built TriageLens for the Teens in AI Global Challenge 2027. My question: when a model ranks people for help, who does it miss? It answers in your browser, with no data leaving your device.
+Hi, I built TriageLens. My question: when a model ranks people for help, who does it miss? It answers in your browser, with no data leaving your device.
 
 I start on the clinic triage scenario with seed 20270101, historical label bias 0.60, and decision threshold 0.35. Every row is synthetic and seeded, with no patient data or real pilot. I train two models from scratch: an L2-regularized logistic regression and a depth-limited Gini decision tree. You see the real loss curve fall and the feature weights behind each prediction.
 
