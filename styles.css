@@ -197,7 +197,7 @@ main { max-width: 1440px; margin: 0 auto; }
   grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
   gap: clamp(32px, 6vw, 90px);
   align-items: center;
-  padding: clamp(52px, 8vw, 108px) clamp(20px, 5vw, 76px) clamp(56px, 8vw, 96px);
+  padding: clamp(32px, 4vw, 56px) clamp(20px, 5vw, 76px);
 }
 .hero-lead { font-size: clamp(16px, 1.5vw, 19px); color: var(--ink-soft); max-width: 640px; }
 .hero-lead em { font-family: var(--serif); color: var(--clay); font-style: italic; }
@@ -217,17 +217,20 @@ main { max-width: 1440px; margin: 0 auto; }
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 24px;
+  min-width: 0;
   box-shadow: var(--shadow);
 }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-.live-badge { font-size: 10px; font-weight: 750; letter-spacing: 0.08em; color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 4px 9px; }
-.live-badge span { font-size: 8px; margin-right: 3px; }
-.snapshot-metric { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.snapshot-metric { min-width: 0; padding: 0 0 14px; border-bottom: 1px solid var(--line); }
 .snapshot-label { display: block; font-size: 12px; color: var(--ink-faint); font-weight: 600; }
-.snapshot-value { display: block; font-family: var(--serif); font-size: 38px; line-height: 1.15; margin: 3px 0; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+.snapshot-value { display: block; font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.2rem); line-height: 1.15; margin: 3px 0; font-variant-numeric: tabular-nums; color: var(--accent-ink); }
 .snapshot-sub { display: block; font-size: 11.5px; color: var(--ink-faint); }
-.snapshot-note { margin: 16px 0 0; font-size: 11.5px; color: var(--ink-faint); font-style: italic; }
+.snapshot-verdict { margin: 14px 0 0; font-size: 14px; font-weight: 650; line-height: 1.4; }
+.snapshot-cost { margin: 8px 0 14px; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.snapshot-secondary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); }
+.snapshot-secondary .snapshot-metric { padding: 14px 0 0; border-bottom: 0; }
+.snapshot-secondary .snapshot-value { font-size: 28px; }
+.snapshot-note { margin: 14px 0 0; font-size: 11.5px; color: var(--ink-faint); font-style: italic; }
 
 /* Controls */
 .control-grid {
@@ -438,7 +441,10 @@ canvas { display: block; width: 100%; height: auto; background: transparent; }
   .topbar-right { margin-left: auto; }
   .brand-tag { display: none; }
   .privacy-pill { font-size: 10px; padding: 6px 9px; }
-  .hero { padding: 44px 18px 56px; gap: 36px; }
+  .hero { padding: 28px 18px 36px; gap: 24px; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 2.6rem); }
+  .hero-actions { margin: 18px 0; }
+  .hero-panel { padding: 18px; }
   .section { padding: 52px 18px; }
   .section-head { flex-direction: column; align-items: start; gap: 14px; }
   .control-grid, .headline-metrics, .charts-grid, .two-col, .ethics-grid { grid-template-columns: 1fr; }

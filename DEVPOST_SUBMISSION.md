@@ -46,7 +46,7 @@ Plain HTML, CSS and JavaScript with zero runtime dependencies, no build step, no
 | Clinic held-out ROC-AUC | 0.7722 | Command A |
 | Clinic overall recall, global threshold to equal opportunity | 0.5789 to 0.5965 | Command A |
 | Clinic held-out expected calibration error, raw and calibrated | 0.0321 and 0.0395, which is worse after calibration | Command A |
-| Files the first screen requests | 8 files, 216,822 bytes on disk | Command B |
+| Files the first screen requests | 8 files; re-run Command B for the current on-disk byte total after UI edits | Command B |
 | One-click scenario links | 3 | Command C |
 
 Command A, one line per scenario at the documented defaults.

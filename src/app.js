@@ -64,7 +64,20 @@ function run() {
 }
 
 function renderHero(audit, wallMs) {
-  $('hero-gap').textContent = pct(audit.baseline.metrics.groups.equalOpportunityGap);
+  const base = audit.baseline.metrics;
+  const eo = audit.strategies.find((s) => s.id === 'equal-opportunity');
+  const before = base.groups.equalOpportunityGap;
+  const after = eo.metrics.groups.equalOpportunityGap;
+  const verdict = pct(before) === pct(after)
+    ? 'Gap unchanged at displayed precision'
+    : after < before ? 'Gap narrowed' : 'Gap widened';
+  $('hero-gap').textContent = pct(before) + ' → ' + pct(after);
+  $('hero-verdict').textContent = verdict + '. Overall recall ' + pct(base.recall) + ' → ' + pct(eo.metrics.recall) + '.';
+  const note = tradeoffNotes(audit).find((n) => n.label === eo.label);
+  const costs = note ? note.changes.filter((change) => !change.startsWith('overall recall')) : [];
+  $('hero-tradeoff').textContent = costs.length
+    ? 'Trade-off watch. ' + costs.join('; ') + '.'
+    : 'Compare all five policies and their trade-offs in the audit below.';
   $('hero-auc').textContent = num(audit.models.lr.auc);
   $('hero-time').textContent = Math.round(wallMs) + ' ms';
   $('hero-scenario').textContent =

@@ -23,6 +23,10 @@ There is no build step and no install. Run the full deterministic suite (the exa
 npm test        # or: node --test
 ```
 
+## 30-second judge route
+
+Click **Run 30s Judge Demo** to run the existing scholarship example at seed 20270101, label bias 0.85 and threshold 0.45, then jump to its hidden-subgroup comparison. The live proof card at the top compares the global threshold with equal-opportunity mitigation on the same held-out rows, reports overall recall before and after, and names secondary-gap costs or safety guards. Its verdict can report a narrower, wider or unchanged gap rather than promising a win. Change a control to recompute the proof. Normal startup remains the clinic scenario, and shared links still restore their own parameters. The 30 seconds describe a suggested walkthrough, not a training-time guarantee; the measured audit time is shown separately. All records remain synthetic and the app remains a teaching tool.
+
 ## What it does
 
 1. **Three synthetic benchmark scenarios**

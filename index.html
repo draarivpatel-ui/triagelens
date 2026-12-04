@@ -46,9 +46,9 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">See who the model <em>misses.</em></h1>
+        <h1 id="hero-title">High accuracy can hide <em>who gets missed.</em></h1>
         <div class="hero-actions">
-          <button class="button primary" id="demo-hidden" type="button">Catch hidden subgroup failure <span aria-hidden="true">↘</span></button>
+          <button class="button primary" id="demo-hidden" type="button">Run 30s Judge Demo</button>
           <a class="button ghost" href="#lab">Open the audit lab <span aria-hidden="true">→</span></a>
         </div>
         <ul class="hero-facts" aria-label="Project facts">
@@ -57,24 +57,25 @@
           <li><strong>Offline</strong> no network, no tracking, no fonts CDN</li>
         </ul>
       </div>
-      <aside class="hero-panel" aria-label="Live audit snapshot">
-        <div class="panel-head">
-            <span class="live-badge"><span aria-hidden="true">●</span> LOCAL</span>
-        </div>
+      <aside class="hero-panel" role="status" aria-live="polite" aria-atomic="true" aria-label="Live audit proof">
         <div class="snapshot-metric">
-          <span class="snapshot-label">Fairness gap before mitigation</span>
+          <span class="snapshot-label">Held-out equal-opportunity gap</span>
           <span class="snapshot-value" id="hero-gap">--</span>
-          <span class="snapshot-sub">Equal-opportunity gap, global threshold</span>
+          <span class="snapshot-sub">Global threshold → equal-opportunity mitigation</span>
         </div>
-        <div class="snapshot-metric">
-          <span class="snapshot-label">Held-out ROC-AUC</span>
-          <span class="snapshot-value" id="hero-auc">--</span>
-          <span class="snapshot-sub">Calibrated logistic model</span>
-        </div>
-        <div class="snapshot-metric">
-          <span class="snapshot-label">Training time</span>
-          <span class="snapshot-value" id="hero-time">--</span>
-          <span class="snapshot-sub">Both models, measured in this browser</span>
+        <p class="snapshot-verdict" id="hero-verdict">Computing the current audit.</p>
+        <p class="snapshot-cost" id="hero-tradeoff"></p>
+        <div class="snapshot-secondary">
+          <div class="snapshot-metric">
+            <span class="snapshot-label">Held-out ROC-AUC</span>
+            <span class="snapshot-value" id="hero-auc">--</span>
+            <span class="snapshot-sub">Calibrated logistic model</span>
+          </div>
+          <div class="snapshot-metric">
+            <span class="snapshot-label">Audit time</span>
+            <span class="snapshot-value" id="hero-time">--</span>
+            <span class="snapshot-sub">Training + evaluation, measured locally</span>
+          </div>
         </div>
         <p class="snapshot-note" id="hero-scenario">Synthetic scenario: Community Clinic Triage Priority</p>
       </aside>
@@ -180,7 +181,7 @@
         </div>
       </div>
 
-      <p class="tradeoff-banner" id="recall-banner" role="status" aria-live="polite">--</p>
+      <p class="tradeoff-banner" id="recall-banner">--</p>
 
       <!-- Charts -->
       <div class="charts-grid">
