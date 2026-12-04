@@ -36,7 +36,7 @@ Plain HTML, CSS and JavaScript with zero runtime dependencies, no build step, no
 
 | Claim | Value | Command |
 | --- | --- | --- |
-| Node tests passing | 389 of 389, 0 failing | `npm test` |
+| Node tests passing | 395 of 395, 0 failing | `npm test` |
 | In-page self-tests passing | 16 of 16 | Command A |
 | Rows per run | 1,400, split into 980 training and 420 held out | Command A |
 | Policies compared on one held-out set | 5 | Command A |

@@ -52,9 +52,9 @@ Click **Run 30s Judge Demo** to run the existing scholarship example at seed 202
 `node --test` (Node v26.8.1):
 
 ```text
-ℹ tests 394
+ℹ tests 395
 ℹ suites 0
-ℹ pass 394
+ℹ pass 395
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -127,6 +127,7 @@ tests/wave7-cert.test.mjs        52 tests for SHA-256 vectors, canonical JSON, c
 tests/wave8-svg-ui.test.mjs      55 tests for SVG chart rendering on a DOM stub plus HTML and CSS structure
 tests/accessibility-controls.test.mjs  8 tests for control contrast, mobile layout, local favicon, CSP and judge-demo accessibility
 tests/print-accessibility.test.mjs  4 tests for the print summary, page isolation, live metrics and reduced-motion contracts
+tests/social-card.test.mjs       1 test for social preview metadata and the committed PNG
 tests/wave9-revamp.test.mjs       15 tests for fairness arithmetic, hostile-input hardening, malformed CSV and keyboard names
 video/narration.txt        2-5 minute demo narration
 video/steps.json           verified demo click/tap choreography
