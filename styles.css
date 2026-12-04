@@ -355,7 +355,7 @@ canvas { display: block; width: 100%; height: auto; background: transparent; }
 
 /* Counterexamples */
 .counterexample-count { font-size: 12px; font-weight: 650; color: var(--ink-faint); margin: 0 0 12px; min-height: 18px; }
-.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
 .case-card {
   background: var(--panel);
   border: 1px solid var(--control-line);
